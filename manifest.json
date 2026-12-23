@@ -1,5 +1,5 @@
 {
-  "name": "PaySplit \u2014 Paycheck Budgeter",
+  "name": "PerCheck \u2014 Paycheck Budgeter",
   "short_name": "PerCheck",
   "description": "Paycheck-to-paycheck budgeter with smart bill splitting, rollover, and offline support.",
   "start_url": "./",
