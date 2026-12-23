@@ -192,6 +192,16 @@
       padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px));
     }
 
+    @media (max-width: 767px) {
+      main {
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    nav.mobile-bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
     input[type="date"],
     input[type="number"],
     input[type="text"],
@@ -657,8 +667,8 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
 
-    <!-- Primary View Switcher: Budget | Calendar -->
-    <div class="flex items-center justify-between gap-3 flex-wrap">
+    <!-- Primary View Switcher: Budget | Calendar | Breakdown (Desktop / Tablet) -->
+    <div class="hidden md:flex items-center justify-between gap-3 flex-wrap">
       <div role="tablist" aria-label="Primary views" class="inline-flex items-center p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
         <button id="tabBtnBudget" type="button" role="tab" aria-selected="true" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition inline-flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
@@ -1104,10 +1114,14 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Where Your Money Goes (SVG Donut) -->
         <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 id="breakdownTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Spending Breakdown</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Share of monthly income across bills, variable spending, savings, debt &amp; leftover.</p>
+              <p id="breakdownSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Share of monthly income across bills, variable spending, savings, debt &amp; leftover.</p>
+            </div>
+            <div id="breakdownModeGroup" class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex-shrink-0">
+              <button type="button" data-bmode="type" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition">By Type</button>
+              <button type="button" data-bmode="category" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">By Category</button>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row items-center gap-6 pt-1">
@@ -1179,11 +1193,25 @@
           </div>
         </div>
 
-        <div>
-          <label for="expDueDay" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Due Date (Day of Month)</label>
-          <select id="expDueDay" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition">
-            <option value="">Flexible / No due date</option>
-          </select>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="expDueDay" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Due Date (Day of Month)</label>
+            <select id="expDueDay" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition">
+              <option value="">Flexible / No due date</option>
+            </select>
+          </div>
+          <div>
+            <label for="expCategory" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Category Group (Optional)</label>
+            <select id="expCategory" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition">
+              <option value="Other">Other / General</option>
+              <option value="Housing">Housing</option>
+              <option value="Auto & Transport">Auto &amp; Transport</option>
+              <option value="Food & Dining">Food &amp; Dining</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Subscriptions">Subscriptions</option>
+              <option value="Health & Personal">Health &amp; Personal</option>
+            </select>
+          </div>
         </div>
 
         <div class="space-y-2">
@@ -1499,11 +1527,29 @@
     </div>
   </div>
 
+  <!-- Mobile Fixed Bottom Navigation Bar -->
+  <nav aria-label="Mobile navigation" class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800/90 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="grid grid-cols-3 h-16 max-w-lg mx-auto px-2">
+      <button id="mobTabBudget" type="button" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-1 text-indigo-600 dark:text-indigo-400 font-bold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <span class="text-[11px] leading-none">Budget</span>
+      </button>
+      <button id="mobTabCalendar" type="button" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[11px] leading-none">Calendar</span>
+      </button>
+      <button id="mobTabBreakdown" type="button" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+        <span class="text-[11px] leading-none">Breakdown</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Print-Only Sheet Host -->
   <div id="print-sheet" aria-hidden="true"></div>
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Application Script -->
   <script>
@@ -1679,15 +1725,15 @@
             { id: 'debt_3', name: 'Store Card', category: 'Credit Card', balance: 850, originalBalance: 1200, apr: 26.99, minPayment: 35, dueDay: 8, sync: true },
           ],
           expenses: [
-            { id: 'exp_1', name: 'Rent', amount: 1300, type: 'fixed', dueDay: 1, splitAll: true, manualPaycheck: null, oneOffMonth: null },
-            { id: 'exp_3', name: 'Car Insurance', amount: 145, type: 'fixed', dueDay: 10, splitAll: false, manualPaycheck: null, oneOffMonth: null },
-            { id: 'exp_4', name: 'Internet & Wi-Fi', amount: 70, type: 'fixed', dueDay: 18, splitAll: false, manualPaycheck: null, oneOffMonth: null },
-            { id: 'exp_5', name: 'Phone Bill', amount: 65, type: 'fixed', dueDay: 22, splitAll: false, manualPaycheck: null, oneOffMonth: null },
-            { id: 'exp_6', name: 'Electric & Utilities', amount: 135, type: 'fixed', dueDay: 25, splitAll: false, manualPaycheck: null, oneOffMonth: null },
-            { id: 'exp_7', name: 'Groceries', amount: 400, type: 'variable', dueDay: null, splitAll: true, manualPaycheck: null, oneOffMonth: null },
-            { id: 'exp_8', name: 'Gas & Transit', amount: 160, type: 'variable', dueDay: null, splitAll: true, manualPaycheck: null, oneOffMonth: null },
-            { id: 'exp_9', name: 'Dining Out & Coffee', amount: 150, type: 'variable', dueDay: null, splitAll: false, manualPaycheck: null, oneOffMonth: null },
-            { id: 'exp_10', name: 'Subscriptions & Gym', amount: 55, type: 'fixed', dueDay: 16, splitAll: false, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_1', name: 'Rent', amount: 1300, type: 'fixed', category: 'Housing', dueDay: 1, splitAll: true, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_3', name: 'Car Insurance', amount: 145, type: 'fixed', category: 'Auto & Transport', dueDay: 10, splitAll: false, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_4', name: 'Internet & Wi-Fi', amount: 70, type: 'fixed', category: 'Utilities', dueDay: 18, splitAll: false, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_5', name: 'Phone Bill', amount: 65, type: 'fixed', category: 'Utilities', dueDay: 22, splitAll: false, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_6', name: 'Electric & Utilities', amount: 135, type: 'fixed', category: 'Utilities', dueDay: 25, splitAll: false, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_7', name: 'Groceries', amount: 400, type: 'variable', category: 'Food & Dining', dueDay: null, splitAll: true, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_8', name: 'Gas & Transit', amount: 160, type: 'variable', category: 'Auto & Transport', dueDay: null, splitAll: true, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_9', name: 'Dining Out & Coffee', amount: 150, type: 'variable', category: 'Food & Dining', dueDay: null, splitAll: false, manualPaycheck: null, oneOffMonth: null },
+            { id: 'exp_10', name: 'Subscriptions & Gym', amount: 55, type: 'fixed', category: 'Subscriptions', dueDay: 16, splitAll: false, manualPaycheck: null, oneOffMonth: null },
           ],
           paidMapByMonth: {
             [mk]: { 'exp_1_p0': true, 'exp_3_p0': true }
@@ -1705,6 +1751,19 @@
       let activeVarLogCtx = null;
       let activeMainTab = 'budget';
       let selectedCalendarDay = null;
+      let breakdownChartMode = 'type'; // 'type' | 'category'
+
+      const CATEGORY_META = {
+        'Housing': { color: 'rgb(var(--brand-500))', dotClass: 'bg-indigo-500' },
+        'Auto & Transport': { color: '#f59e0b', dotClass: 'bg-amber-500' },
+        'Food & Dining': { color: '#10b981', dotClass: 'bg-emerald-500' },
+        'Utilities': { color: '#06b6d4', dotClass: 'bg-cyan-500' },
+        'Subscriptions': { color: '#8b5cf6', dotClass: 'bg-violet-500' },
+        'Health & Personal': { color: '#ec4899', dotClass: 'bg-pink-500' },
+        'Savings Goals': { color: '#14b8a6', dotClass: 'bg-teal-500' },
+        'Debt Payments': { color: '#f43f5e', dotClass: 'bg-rose-500' },
+        'Other': { color: '#64748b', dotClass: 'bg-slate-500' },
+      };
 
       const CURRENCIES = {
         USD: { locale: 'en-US', code: 'USD', symbol: '$' },
@@ -2108,6 +2167,7 @@
             expenseId: exp.id,
             name: exp.name,
             type: exp.type,
+            category: exp.category || 'Other',
             dueDay: exp.dueDay,
             amount,
             varSpent,
@@ -2496,6 +2556,27 @@
         btnBudget.setAttribute('aria-selected', String(activeMainTab === 'budget'));
         btnCal.setAttribute('aria-selected', String(activeMainTab === 'calendar'));
         if (btnBreak) btnBreak.setAttribute('aria-selected', String(activeMainTab === 'breakdown'));
+
+        // Sync mobile bottom nav
+        const mobActiveCls = 'flex flex-col items-center justify-center gap-1 text-indigo-600 dark:text-indigo-400 font-bold transition';
+        const mobIdleCls = 'flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium transition';
+        const mobBudget = document.getElementById('mobTabBudget');
+        const mobCal = document.getElementById('mobTabCalendar');
+        const mobBreak = document.getElementById('mobTabBreakdown');
+        if (mobBudget) {
+          mobBudget.className = activeMainTab === 'budget' ? mobActiveCls : mobIdleCls;
+          mobBudget.setAttribute('aria-selected', String(activeMainTab === 'budget'));
+        }
+        if (mobCal) {
+          mobCal.className = activeMainTab === 'calendar' ? mobActiveCls : mobIdleCls;
+          mobCal.setAttribute('aria-selected', String(activeMainTab === 'calendar'));
+        }
+        if (mobBreak) {
+          mobBreak.className = activeMainTab === 'breakdown' ? mobActiveCls : mobIdleCls;
+          mobBreak.setAttribute('aria-selected', String(activeMainTab === 'breakdown'));
+        }
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
       function renderBreakdownTab(buckets) {
@@ -2524,14 +2605,18 @@
 
         const expTotalsMap = {};
         const varItemsMap = {};
+        const catGroupsMap = {};
 
         buckets.forEach(b => {
           b.items.forEach(it => {
             const effectiveAmt = it.amount + (it.varOverage || 0);
+            let groupKey = it.category || 'Other';
             if (it.isSavings) {
               savingsSum += effectiveAmt;
+              groupKey = 'Savings Goals';
             } else if (it.isDebt) {
               debtSum += effectiveAmt;
+              groupKey = 'Debt Payments';
             } else if (it.type === 'variable') {
               varSum += effectiveAmt;
               if (!varItemsMap[it.name]) varItemsMap[it.name] = { name: it.name, budget: 0, spent: 0 };
@@ -2540,6 +2625,10 @@
             } else {
               fixedSum += effectiveAmt;
             }
+
+            if (!catGroupsMap[groupKey]) catGroupsMap[groupKey] = { label: groupKey, value: 0, items: new Set() };
+            catGroupsMap[groupKey].value += effectiveAmt;
+            catGroupsMap[groupKey].items.add(it.name);
 
             if (!it.isSavings) {
               if (!expTotalsMap[it.name]) {
@@ -2582,14 +2671,38 @@
           </div>
         `;
 
+        // Sync By Type | By Category toggle buttons & subtitle
+        document.querySelectorAll('#breakdownModeGroup [data-bmode]').forEach(btn => {
+          const isAct = btn.getAttribute('data-bmode') === breakdownChartMode;
+          btn.className = isAct
+            ? 'px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition'
+            : 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+        });
+        const subEl = document.getElementById('breakdownSubtitle');
+        if (subEl) {
+          subEl.textContent = breakdownChartMode === 'category'
+            ? 'Expenses grouped by category chunk (e.g., Housing, Auto, Food, Utilities).'
+            : 'Share of monthly income across bills, variable spending, savings, debt & leftover.';
+        }
+
         // 2. SVG Donut Chart
-        const segments = [
-          { label: 'Fixed Bills', value: fixedSum, color: 'rgb(var(--brand-500))', dotClass: 'bg-indigo-500' },
-          { label: 'Variable Spending', value: varSum, color: '#f59e0b', dotClass: 'bg-amber-500' },
-          { label: 'Savings Goals', value: savingsSum, color: '#10b981', dotClass: 'bg-emerald-500' },
-          { label: 'Debt Payments', value: debtSum, color: '#f43f5e', dotClass: 'bg-rose-500' },
-          { label: 'Leftover Cash', value: Math.max(0, leftover), color: '#14b8a6', dotClass: 'bg-teal-500' },
-        ].filter(seg => seg.value > 0.005);
+        const segments = breakdownChartMode === 'category'
+          ? Object.values(catGroupsMap)
+              .filter(g => g.value > 0.005)
+              .sort((a, b) => b.value - a.value)
+              .map(g => {
+                const meta = CATEGORY_META[g.label] || CATEGORY_META['Other'];
+                const itemNames = Array.from(g.items);
+                const sub = itemNames.slice(0, 3).join(' · ') + (itemNames.length > 3 ? ` +${itemNames.length - 3}` : '');
+                return { label: g.label, value: g.value, color: meta.color, dotClass: meta.dotClass, sub };
+              })
+          : [
+              { label: 'Fixed Bills', value: fixedSum, color: 'rgb(var(--brand-500))', dotClass: 'bg-indigo-500', sub: '' },
+              { label: 'Variable Spending', value: varSum, color: '#f59e0b', dotClass: 'bg-amber-500', sub: '' },
+              { label: 'Savings Goals', value: savingsSum, color: '#10b981', dotClass: 'bg-emerald-500', sub: '' },
+              { label: 'Debt Payments', value: debtSum, color: '#f43f5e', dotClass: 'bg-rose-500', sub: '' },
+              { label: 'Leftover Cash', value: Math.max(0, leftover), color: '#14b8a6', dotClass: 'bg-teal-500', sub: '' },
+            ].filter(seg => seg.value > 0.005);
 
         const chartTotal = segments.reduce((s, seg) => s + seg.value, 0);
         const r = 70;
@@ -2625,10 +2738,13 @@
           legendHost.innerHTML = segments.map(seg => {
             const pct = denom > 0 ? Math.round((seg.value / denom) * 100) : 0;
             return `
-              <div class="flex items-center justify-between gap-3 text-xs sm:text-sm">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-3 h-3 rounded-full flex-shrink-0 ${seg.dotClass}"></span>
-                  <span class="font-semibold text-slate-700 dark:text-slate-200 truncate">${seg.label}</span>
+              <div class="flex items-start justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="w-3 h-3 rounded-full flex-shrink-0 mt-1 ${seg.dotClass}"></span>
+                  <div class="min-w-0">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200 block truncate">${escapeHtml(seg.label)}</span>
+                    ${seg.sub ? `<span class="text-[11px] text-slate-400 block truncate">${escapeHtml(seg.sub)}</span>` : ''}
+                  </div>
                 </div>
                 <div class="flex items-center gap-2.5 flex-shrink-0">
                   <span class="text-xs font-semibold text-slate-400">${pct}%</span>
@@ -3580,6 +3696,9 @@
           const typeBadge = exp.type === 'fixed'
             ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">Fixed</span>`
             : `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">Variable</span>`;
+          const catBadge = (exp.category && exp.category !== 'Other')
+            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(exp.category)}</span>`
+            : '';
           const oneOffBadge = exp.oneOffMonth
             ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400">One-Off</span>`
             : '';
@@ -3592,6 +3711,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">${escapeHtml(exp.name)}</p>
                   ${typeBadge}
+                  ${catBadge}
                   ${oneOffBadge}
                 </div>
                 <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -3671,6 +3791,7 @@
           document.getElementById('expName').value = exp.name;
           document.getElementById('expAmount').value = exp.amount;
           document.getElementById('expDueDay').value = exp.dueDay !== null ? String(exp.dueDay) : '';
+          document.getElementById('expCategory').value = exp.category || 'Other';
           document.getElementById('expSplitAll').checked = Boolean(exp.splitAll);
           document.getElementById('expOneOff').checked = Boolean(exp.oneOffMonth);
         } else {
@@ -3678,6 +3799,7 @@
           document.getElementById('expId').value = '';
           setModalExpType('fixed');
           document.getElementById('expDueDay').value = '';
+          document.getElementById('expCategory').value = 'Other';
           document.getElementById('expSplitAll').checked = false;
           document.getElementById('expOneOff').checked = false;
         }
@@ -3696,6 +3818,7 @@
         const amount = parseFloat(document.getElementById('expAmount').value);
         const dueDayRaw = document.getElementById('expDueDay').value;
         const dueDay = dueDayRaw === '' ? null : Number(dueDayRaw);
+        const category = document.getElementById('expCategory').value || 'Other';
         const splitAll = document.getElementById('expSplitAll').checked;
         const oneOffMonth = document.getElementById('expOneOff').checked ? getMonthKey(activeYear, activeMonth) : null;
 
@@ -3709,7 +3832,7 @@
           if (idx !== -1) {
             state.expenses[idx] = {
               ...state.expenses[idx],
-              name, amount, type: modalExpType, dueDay, splitAll, oneOffMonth,
+              name, amount, type: modalExpType, category, dueDay, splitAll, oneOffMonth,
               manualPaycheck: splitAll ? null : state.expenses[idx].manualPaycheck,
             };
           }
@@ -3717,7 +3840,7 @@
         } else {
           state.expenses.push({
             id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            name, amount, type: modalExpType, dueDay, splitAll, oneOffMonth, manualPaycheck: null,
+            name, amount, type: modalExpType, category, dueDay, splitAll, oneOffMonth, manualPaycheck: null,
           });
           showToast('Expense added');
         }
@@ -3977,6 +4100,21 @@
         if (tabBtnCalendar) tabBtnCalendar.addEventListener('click', () => switchMainTab('calendar'));
         const tabBtnBreakdown = document.getElementById('tabBtnBreakdown');
         if (tabBtnBreakdown) tabBtnBreakdown.addEventListener('click', () => switchMainTab('breakdown'));
+
+        const mobTabBudget = document.getElementById('mobTabBudget');
+        const mobTabCalendar = document.getElementById('mobTabCalendar');
+        const mobTabBreakdown = document.getElementById('mobTabBreakdown');
+        if (mobTabBudget) mobTabBudget.addEventListener('click', () => switchMainTab('budget'));
+        if (mobTabCalendar) mobTabCalendar.addEventListener('click', () => switchMainTab('calendar'));
+        if (mobTabBreakdown) mobTabBreakdown.addEventListener('click', () => switchMainTab('breakdown'));
+
+        document.querySelectorAll('#breakdownModeGroup [data-bmode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            breakdownChartMode = btn.getAttribute('data-bmode') === 'category' ? 'category' : 'type';
+            const { buckets } = computeDistribution();
+            renderBreakdownTab(buckets);
+          });
+        });
         document.getElementById('triggerPrintBtn').addEventListener('click', () => window.print());
         document.getElementById('closePrintModalBtn').addEventListener('click', () => {
           document.getElementById('printModal').classList.add('hidden');

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'percheck-v12-5';
+const CACHE_NAME = 'percheck-v12-6';
 const CORE_ASSETS = [
   './',
   './index.html',
