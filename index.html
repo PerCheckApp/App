@@ -194,7 +194,7 @@
 
     @media (max-width: 767px) {
       main {
-        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
       }
     }
 
@@ -665,7 +665,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 sm:py-8">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-28 sm:pt-8 md:pb-8">
 
     <!-- Primary View Switcher: Budget | Calendar | Breakdown (Desktop / Tablet) -->
     <div class="hidden md:flex items-center justify-between gap-3 flex-wrap mb-6">
@@ -1974,6 +1974,28 @@
         });
       }
 
+      const SAMPLE_CATEGORY_DEFAULTS = {
+        exp_1: 'Housing',
+        exp_3: 'Auto & Transport',
+        exp_4: 'Utilities',
+        exp_5: 'Utilities',
+        exp_6: 'Utilities',
+        exp_7: 'Food & Dining',
+        exp_8: 'Auto & Transport',
+        exp_9: 'Food & Dining',
+        exp_10: 'Subscriptions',
+      };
+
+      function migrateExpenseCategories(expenses) {
+        if (!Array.isArray(expenses)) return [];
+        return expenses.map(exp => {
+          if (exp && !exp.category && SAMPLE_CATEGORY_DEFAULTS[exp.id]) {
+            return { ...exp, category: SAMPLE_CATEGORY_DEFAULTS[exp.id] };
+          }
+          return exp;
+        });
+      }
+
       function loadState() {
         try {
           const savedTheme = localStorage.getItem(THEME_KEY);
@@ -1988,6 +2010,7 @@
               state = {
                 ...getSampleState(),
                 ...parsed,
+                expenses: migrateExpenseCategories(parsed.expenses),
                 extraIncomeByMonth: parsed.extraIncomeByMonth || {},
                 savingsGoals: Array.isArray(parsed.savingsGoals) ? parsed.savingsGoals : [],
                 debts: Array.isArray(parsed.debts) ? parsed.debts : [],
@@ -4402,6 +4425,7 @@
               state = {
                 ...getSampleState(),
                 ...parsed,
+                expenses: migrateExpenseCategories(parsed.expenses),
                 extraIncomeByMonth: parsed.extraIncomeByMonth || {},
                 savingsGoals: Array.isArray(parsed.savingsGoals) ? parsed.savingsGoals : [],
                 debts: Array.isArray(parsed.debts) ? parsed.debts : [],
