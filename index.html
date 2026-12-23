@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PaySplit — Paycheck-to-Paycheck Budgeter</title>
+  <title>PerCheck — Paycheck-to-Paycheck Budgeter</title>
 
   <!-- PWA & Mobile App Meta Tags -->
   <meta name="theme-color" id="metaThemeColor" content="#070b14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="PaySplit" />
+  <meta name="apple-mobile-web-app-title" content="PerCheck" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -496,6 +496,19 @@
                   <option value="EUR">EUR (€)</option>
                   <option value="CAD">CAD (CA$)</option>
                   <option value="AUD">AUD (A$)</option>
+                  <option value="NZD">NZD (NZ$)</option>
+                  <option value="MXN">MXN (MX$)</option>
+                  <option value="CHF">CHF (CHF)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="SGD">SGD (S$)</option>
+                  <option value="PHP">PHP (₱)</option>
+                  <option value="INR">INR (₹)</option>
+                  <option value="BRL">BRL (R$)</option>
+                  <option value="ZAR">ZAR (R)</option>
+                  <option value="PLN">PLN (zł)</option>
+                  <option value="SEK">SEK (kr)</option>
+                  <option value="NOK">NOK (kr)</option>
+                  <option value="DKK">DKK (kr)</option>
                 </select>
               </div>
               <div class="px-4 py-2 flex items-center justify-between gap-2" id="viewModeMenuRow">
@@ -538,6 +551,21 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
 
+    <!-- Primary View Switcher: Budget | Calendar -->
+    <div class="flex items-center justify-between gap-3 flex-wrap">
+      <div role="tablist" aria-label="Primary views" class="inline-flex items-center p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+        <button id="tabBtnBudget" type="button" role="tab" aria-selected="true" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Budget
+        </button>
+        <button id="tabBtnCalendar" type="button" role="tab" aria-selected="false" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Calendar
+        </button>
+      </div>
+    </div>
+
+    <div id="budgetTabView" class="space-y-6 sm:space-y-8">
     <!-- 1. PAYCHECK SETUP PANEL -->
     <section aria-label="Paycheck Setup" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -916,6 +944,46 @@
         <p class="text-xs text-slate-400 mt-1">Click "Add Expense" to add your fixed bills, variable spending, or one-off costs.</p>
       </div>
     </section>
+    </div>
+
+    <!-- DEDICATED CALENDAR TAB VIEW -->
+    <section id="calendarTabView" aria-label="Monthly Bill Calendar" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="calendarTabTitle" class="text-lg font-bold text-slate-900 dark:text-white">Monthly Bill Calendar</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tap any day to see paydays, bills, and debts due.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Payday</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Bill</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Debt</span>
+            </div>
+            <button id="calendarPrintBtn" type="button" class="h-9 px-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+              Print Calendar
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div id="calendarGridHost" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+      </div>
+
+      <!-- Selected Day Details -->
+      <div id="calendarDayDetail" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 id="calendarDayDetailTitle" class="text-sm font-bold text-slate-900 dark:text-white">Select a day</h3>
+          <span id="calendarDayDetailTotal" class="text-xs font-bold text-slate-500 dark:text-slate-400"></span>
+        </div>
+        <div id="calendarDayDetailList" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <p class="text-xs text-slate-400">Click any date on the calendar to inspect paydays and bills due.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- MODAL 1: Add / Edit Expense -->
@@ -1159,7 +1227,7 @@
               </svg>
             </div>
             <div>
-              <h3 class="text-lg font-extrabold leading-tight">Welcome to PaySplit</h3>
+              <h3 class="text-lg font-extrabold leading-tight">Welcome to PerCheck</h3>
               <p class="text-xs text-indigo-100">Your paycheck-to-paycheck game plan</p>
             </div>
           </div>
@@ -1281,9 +1349,9 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'paysplit_state_v2';
-      const THEME_KEY = 'paysplit_theme';
-      const WELCOME_KEY = 'paysplit_seen_welcome_v1';
+      const STORAGE_KEY = 'percheck_state_v2';
+      const THEME_KEY = 'percheck_theme';
+      const WELCOME_KEY = 'percheck_seen_welcome_v1';
 
       const HELP_TOPICS = {
         schedule: {
@@ -1471,6 +1539,8 @@
       let modalExpType = 'fixed';
       let confirmCallback = null;
       let activeVarLogCtx = null;
+      let activeMainTab = 'budget';
+      let selectedCalendarDay = null;
 
       const CURRENCIES = {
         USD: { locale: 'en-US', code: 'USD', symbol: '$' },
@@ -1478,6 +1548,19 @@
         EUR: { locale: 'de-DE', code: 'EUR', symbol: '€' },
         CAD: { locale: 'en-CA', code: 'CAD', symbol: 'CA$' },
         AUD: { locale: 'en-AU', code: 'AUD', symbol: 'A$' },
+        NZD: { locale: 'en-NZ', code: 'NZD', symbol: 'NZ$' },
+        MXN: { locale: 'es-MX', code: 'MXN', symbol: 'MX$' },
+        CHF: { locale: 'de-CH', code: 'CHF', symbol: 'CHF' },
+        JPY: { locale: 'ja-JP', code: 'JPY', symbol: '¥', decimals: 0 },
+        SGD: { locale: 'en-SG', code: 'SGD', symbol: 'S$' },
+        PHP: { locale: 'en-PH', code: 'PHP', symbol: '₱' },
+        INR: { locale: 'en-IN', code: 'INR', symbol: '₹' },
+        BRL: { locale: 'pt-BR', code: 'BRL', symbol: 'R$' },
+        ZAR: { locale: 'en-ZA', code: 'ZAR', symbol: 'R' },
+        PLN: { locale: 'pl-PL', code: 'PLN', symbol: 'zł' },
+        SEK: { locale: 'sv-SE', code: 'SEK', symbol: 'kr' },
+        NOK: { locale: 'nb-NO', code: 'NOK', symbol: 'kr' },
+        DKK: { locale: 'da-DK', code: 'DKK', symbol: 'kr' },
       };
 
       function getCurrencyCfg() {
@@ -1491,11 +1574,12 @@
       function formatCurrency(val) {
         const num = Number(val) || 0;
         const cfg = getCurrencyCfg();
+        const dec = typeof cfg.decimals === 'number' ? cfg.decimals : 2;
         const abs = Math.abs(num).toLocaleString(cfg.locale, {
           style: 'currency',
           currency: cfg.code,
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec,
         });
         return num < 0 ? `-${abs}` : abs;
       }
@@ -1782,6 +1866,7 @@
             income: baseIncome + extraForCheck,
             items: [],
             assignedTotal: 0,
+            overBudgetTotal: 0,
             paidTotal: 0,
             leftover: baseIncome + extraForCheck,
           };
@@ -1793,6 +1878,13 @@
         const addItemToBucket = (bucketIdx, exp, amount, isSplitPart = false, note = '', noteStyle = 'violet', isSavings = false, isDebt = false) => {
           const itemKey = `${exp.id}_p${bucketIdx}`;
           const isPaid = Boolean(paidMap[itemKey]);
+          const isVarItem = !isSimple && exp.type === 'variable' && !isSavings && !isDebt;
+          const varSpent = isVarItem ? getVarSpentForKey(itemKey) : 0;
+          const varOverage = isVarItem ? Math.max(0, varSpent - amount) : 0;
+          const effectivePaid = isVarItem
+            ? (varSpent > 0 ? varSpent : (isPaid ? amount : 0))
+            : (isPaid ? amount : 0);
+
           buckets[bucketIdx].items.push({
             itemKey,
             expenseId: exp.id,
@@ -1800,6 +1892,8 @@
             type: exp.type,
             dueDay: exp.dueDay,
             amount,
+            varSpent,
+            varOverage,
             isSplitPart,
             note,
             noteStyle,
@@ -1810,8 +1904,9 @@
             manualPaycheck: exp.manualPaycheck,
           });
           buckets[bucketIdx].assignedTotal += amount;
-          if (isPaid) buckets[bucketIdx].paidTotal += amount;
-          buckets[bucketIdx].leftover = buckets[bucketIdx].income - buckets[bucketIdx].assignedTotal;
+          buckets[bucketIdx].overBudgetTotal += varOverage;
+          buckets[bucketIdx].paidTotal += effectivePaid;
+          buckets[bucketIdx].leftover = buckets[bucketIdx].income - buckets[bucketIdx].assignedTotal - buckets[bucketIdx].overBudgetTotal;
         };
 
         // Filter expenses visible in active month (recurring + this month's one-offs)
@@ -1930,7 +2025,7 @@
           buckets.forEach((b, i) => {
             if (i > 0 && carry > 0) {
               b.rolloverIn = carry;
-              b.leftover = b.income + b.rolloverIn - b.assignedTotal;
+              b.leftover = b.income + b.rolloverIn - b.assignedTotal - (b.overBudgetTotal || 0);
             }
             carry = Math.max(0, b.leftover);
           });
@@ -2032,8 +2127,9 @@
         const monthTitle = `${MONTH_NAMES[activeMonth]} ${activeYear}`;
         const totalIncome = buckets.reduce((s, b) => s + b.income, 0);
         const totalExpenses = buckets.reduce((s, b) => s + b.assignedTotal, 0);
+        const totalOverBudget = buckets.reduce((s, b) => s + (b.overBudgetTotal || 0), 0);
         const totalPaid = buckets.reduce((s, b) => s + b.paidTotal, 0);
-        const leftover = totalIncome - totalExpenses;
+        const leftover = totalIncome - totalExpenses - totalOverBudget;
         const pct = totalExpenses > 0 ? Math.min(100, Math.round((totalPaid / totalExpenses) * 100)) : 0;
         const baseModeLabel = state.scheduleMode === 'weekly' ? 'Weekly' : state.scheduleMode === 'fixed' ? 'Fixed / Month' : 'Biweekly';
         const modeLabel = state.secondIncomeEnabled ? `${baseModeLabel} + 2nd Income` : baseModeLabel;
@@ -2150,6 +2246,195 @@
         renderSavingsBuckets();
         renderDebtSection(buckets);
         renderMasterExpenses(expenseAssignments, activeExpenses);
+        renderCalendarTab(buckets);
+      }
+
+      function switchMainTab(tab) {
+        activeMainTab = tab === 'calendar' ? 'calendar' : 'budget';
+        const budgetView = document.getElementById('budgetTabView');
+        const calView = document.getElementById('calendarTabView');
+        const btnBudget = document.getElementById('tabBtnBudget');
+        const btnCal = document.getElementById('tabBtnCalendar');
+        if (!budgetView || !calView) return;
+
+        const isCal = activeMainTab === 'calendar';
+        budgetView.classList.toggle('hidden', isCal);
+        calView.classList.toggle('hidden', !isCal);
+
+        const activeCls = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition inline-flex items-center gap-2';
+        const idleCls = 'px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition inline-flex items-center gap-2';
+        btnBudget.className = isCal ? idleCls : activeCls;
+        btnCal.className = isCal ? activeCls : idleCls;
+        btnBudget.setAttribute('aria-selected', String(!isCal));
+        btnCal.setAttribute('aria-selected', String(isCal));
+      }
+
+      function renderCalendarTab(buckets) {
+        const gridHost = document.getElementById('calendarGridHost');
+        const titleEl = document.getElementById('calendarTabTitle');
+        if (!gridHost || !titleEl) return;
+
+        titleEl.textContent = `${MONTH_NAMES[activeMonth]} ${activeYear} — Bill Calendar`;
+        const firstDow = new Date(activeYear, activeMonth, 1).getDay();
+        const daysInMonth = new Date(activeYear, activeMonth + 1, 0).getDate();
+        const today = new Date();
+        const isThisMonth = today.getFullYear() === activeYear && today.getMonth() === activeMonth;
+        const todayDate = today.getDate();
+
+        const paydaysByDay = {};
+        buckets.forEach(b => {
+          if (!paydaysByDay[b.day]) paydaysByDay[b.day] = [];
+          paydaysByDay[b.day].push({
+            label: `P${b.idx + 1}`,
+            earner: b.earnerLabel || '',
+            income: b.income,
+          });
+        });
+
+        const eventsByDay = {};
+        const addCalEv = (day, ev) => {
+          const d = Math.max(1, Math.min(daysInMonth, Number(day)));
+          if (!eventsByDay[d]) eventsByDay[d] = [];
+          eventsByDay[d].push(ev);
+        };
+
+        buckets.forEach(b => {
+          b.items.forEach(item => {
+            if (item.dueDay !== null && item.dueDay !== '' && item.dueDay !== undefined) {
+              addCalEv(item.dueDay, {
+                name: item.name,
+                amount: item.amount,
+                isDebt: Boolean(item.isDebt),
+                isPaid: Boolean(item.isPaid),
+                type: item.type,
+                paycheckLabel: `Paycheck ${b.idx + 1}`,
+              });
+            }
+          });
+        });
+
+        if (!selectedCalendarDay || selectedCalendarDay > daysInMonth) {
+          selectedCalendarDay = isThisMonth ? todayDate : (buckets[0] ? buckets[0].day : 1);
+        }
+
+        const cells = [];
+        for (let i = 0; i < firstDow; i++) {
+          cells.push('<div class="min-h-[68px] sm:min-h-[92px] rounded-xl bg-slate-50/50 dark:bg-slate-950/30 border border-transparent"></div>');
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const pays = paydaysByDay[d] || [];
+          const evs = eventsByDay[d] || [];
+          const isToday = isThisMonth && d === todayDate;
+          const isSel = d === selectedCalendarDay;
+          const hasPay = pays.length > 0;
+
+          const payTags = pays.map(p =>
+            `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${p.label}</span>`
+          ).join('');
+
+          const pills = evs.slice(0, 2).map(ev => {
+            const cls = ev.isPaid
+              ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 line-through opacity-70'
+              : ev.isDebt
+                ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                : 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300';
+            return `<div class="hidden sm:flex items-center justify-between gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold truncate ${cls}">
+              <span class="truncate">${escapeHtml(ev.name)}</span>
+              <span class="flex-shrink-0">${formatCurrency(ev.amount)}</span>
+            </div>`;
+          }).join('');
+
+          const dots = evs.length > 0
+            ? `<div class="flex sm:hidden flex-wrap gap-1 mt-1">${evs.slice(0, 4).map(ev =>
+                `<span class="w-1.5 h-1.5 rounded-full ${ev.isPaid ? 'bg-emerald-500' : ev.isDebt ? 'bg-rose-500' : 'bg-indigo-500'}"></span>`
+              ).join('')}</div>`
+            : '';
+
+          const more = evs.length > 2
+            ? `<div class="hidden sm:block text-[10px] font-semibold text-slate-400 px-1">+${evs.length - 2} more</div>`
+            : '';
+
+          const cellBorder = isSel
+            ? 'border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-500/10'
+            : hasPay
+              ? 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/30 dark:bg-emerald-500/5 hover:border-emerald-400'
+              : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700';
+
+          cells.push(`
+            <button type="button" data-cal-day="${d}" class="text-left min-h-[68px] sm:min-h-[96px] p-1.5 sm:p-2 rounded-xl border ${cellBorder} transition flex flex-col justify-start gap-1">
+              <div class="flex items-center justify-between gap-1 w-full">
+                <span class="text-xs font-bold ${isToday ? 'w-5 h-5 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center' : 'text-slate-700 dark:text-slate-200'}">${d}</span>
+                <div class="flex items-center gap-0.5">${payTags}</div>
+              </div>
+              <div class="space-y-0.5 w-full">${pills}${more}${dots}</div>
+            </button>
+          `);
+        }
+
+        gridHost.innerHTML = cells.join('');
+
+        const renderDayDetail = (day) => {
+          const dTitle = document.getElementById('calendarDayDetailTitle');
+          const dTotal = document.getElementById('calendarDayDetailTotal');
+          const dList = document.getElementById('calendarDayDetailList');
+          if (!dTitle || !dList) return;
+
+          dTitle.textContent = `${MONTH_NAMES[activeMonth]} ${day}, ${activeYear}`;
+          const pays = paydaysByDay[day] || [];
+          const evs = eventsByDay[day] || [];
+          const dueSum = evs.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+          dTotal.textContent = evs.length ? `Due: ${formatCurrency(dueSum)}` : (pays.length ? 'Payday' : 'No items');
+
+          if (!pays.length && !evs.length) {
+            dList.innerHTML = '<p class="text-xs text-slate-400">No paydays or scheduled bills on this date.</p>';
+            return;
+          }
+
+          const rows = [];
+          pays.forEach(p => {
+            rows.push(`
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white">${p.label}</span>
+                  <span class="font-semibold text-emerald-800 dark:text-emerald-200 truncate">Payday${p.earner ? ` (${escapeHtml(p.earner)})` : ''}</span>
+                </div>
+                <strong class="text-emerald-700 dark:text-emerald-300 flex-shrink-0">+${formatCurrency(p.income)}</strong>
+              </div>
+            `);
+          });
+
+          evs.forEach(ev => {
+            const badge = ev.isPaid
+              ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Paid</span>'
+              : ev.isDebt
+                ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400">Debt</span>'
+                : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Bill</span>';
+            rows.push(`
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    ${badge}
+                    <span class="font-semibold text-slate-900 dark:text-white truncate ${ev.isPaid ? 'line-through opacity-60' : ''}">${escapeHtml(ev.name)}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Assigned to ${escapeHtml(ev.paycheckLabel)}</p>
+                </div>
+                <strong class="text-slate-900 dark:text-white flex-shrink-0">${formatCurrency(ev.amount)}</strong>
+              </div>
+            `);
+          });
+
+          dList.innerHTML = rows.join('');
+        };
+
+        renderDayDetail(selectedCalendarDay);
+
+        gridHost.querySelectorAll('[data-cal-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedCalendarDay = Number(btn.getAttribute('data-cal-day'));
+            renderCalendarTab(buckets);
+          });
+        });
       }
 
       function renderRolloverUI() {
@@ -2357,8 +2642,9 @@
       function renderSummaryStrip(buckets, activeExpenses) {
         const totalIncome = buckets.reduce((s, b) => s + b.income, 0);
         const totalAssigned = buckets.reduce((s, b) => s + b.assignedTotal, 0);
+        const totalOverBudget = buckets.reduce((s, b) => s + (b.overBudgetTotal || 0), 0);
         const totalPaid = buckets.reduce((s, b) => s + b.paidTotal, 0);
-        const leftover = totalIncome - totalAssigned;
+        const leftover = totalIncome - totalAssigned - totalOverBudget;
         const paidPct = totalAssigned > 0 ? Math.min(100, (totalPaid / totalAssigned) * 100) : 0;
 
         document.getElementById('summaryIncome').textContent = formatCurrency(totalIncome);
@@ -2372,7 +2658,8 @@
 
         document.getElementById('summaryPaidPct').textContent = `${Math.round(paidPct)}%`;
         document.getElementById('summaryPaidBar').style.width = `${paidPct}%`;
-        document.getElementById('summaryPaidText').textContent = `${formatCurrency(totalPaid)} of ${formatCurrency(totalAssigned)} paid`;
+        const overNote = totalOverBudget > 0.005 ? ` (+${formatCurrency(totalOverBudget)} over)` : '';
+        document.getElementById('summaryPaidText').textContent = `${formatCurrency(totalPaid)} of ${formatCurrency(totalAssigned)} paid${overNote}`;
 
         // 50/30/20 calculation
         const fixedSum = activeExpenses.filter(e => e.type === 'fixed').reduce((s, e) => s + (Number(e.amount) || 0), 0);
@@ -2524,7 +2811,8 @@
                   </div>
                   <div>
                     <span class="text-slate-500 dark:text-slate-400 block text-[11px]">Paid So Far</span>
-                    <span class="font-bold text-indigo-600 dark:text-indigo-400 text-sm">${formatCurrency(b.paidTotal)}</span>
+                    <span class="font-bold ${b.overBudgetTotal > 0.005 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'} text-sm">${formatCurrency(b.paidTotal)}</span>
+                    ${b.overBudgetTotal > 0.005 ? `<span class="block text-[10px] font-semibold text-rose-500 dark:text-rose-400">+${formatCurrency(b.overBudgetTotal)} over</span>` : ''}
                   </div>
                   <div class="text-right">
                     <span class="text-slate-500 dark:text-slate-400 block text-[11px]">Leftover</span>
@@ -3219,6 +3507,12 @@
 
         // Print / PDF
         document.getElementById('headerPrintBtn').addEventListener('click', openPrintSheet);
+        const calPrintBtn = document.getElementById('calendarPrintBtn');
+        if (calPrintBtn) calPrintBtn.addEventListener('click', openPrintSheet);
+        const tabBtnBudget = document.getElementById('tabBtnBudget');
+        const tabBtnCalendar = document.getElementById('tabBtnCalendar');
+        if (tabBtnBudget) tabBtnBudget.addEventListener('click', () => switchMainTab('budget'));
+        if (tabBtnCalendar) tabBtnCalendar.addEventListener('click', () => switchMainTab('calendar'));
         document.getElementById('triggerPrintBtn').addEventListener('click', () => window.print());
         document.getElementById('closePrintModalBtn').addEventListener('click', () => {
           document.getElementById('printModal').classList.add('hidden');
