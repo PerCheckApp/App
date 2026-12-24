@@ -628,6 +628,14 @@
                 </div>
               </div>
               <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+              <button id="openSectionsModalBtn" type="button" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-indigo-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                  Customize Sections
+                </span>
+                <span id="menuHiddenCountBadge" class="hidden px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">0</span>
+              </button>
+              <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
               <button id="exportJsonBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
                 <svg class="w-4 h-4 text-indigo-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 <span class="flex flex-col leading-tight">
@@ -686,14 +694,27 @@
     </div>
 
     <div id="budgetTabView" class="space-y-6 sm:space-y-8">
+    <!-- Hidden Sections Quick-Restore Bar (Only shown when 1+ sections are hidden) -->
+    <div id="hiddenSectionsBar" class="hidden rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-dashed border-slate-300 dark:border-slate-700/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+        <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-0.5">Hidden:</span>
+        <div id="hiddenSectionsChips" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button id="barCustomizeBtn" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Customize</button>
+        <button id="barShowAllBtn" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">Show All</button>
+      </div>
+    </div>
+
     <!-- 1. PAYCHECK SETUP PANEL -->
-    <section aria-label="Paycheck Setup" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+    <section id="secSchedule" aria-label="Paycheck Setup" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 inline-flex items-center justify-center text-xs font-bold">1</span>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+            <span data-sec-num="schedule" class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 inline-flex items-center justify-center text-xs font-bold">1</span>
             Pay Schedule Setup
             <button type="button" data-help-topic="schedule" aria-label="Help: Pay Schedule Setup" title="How this section works" class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-400 transition">?</button>
+            <button type="button" data-hide-section="schedule" aria-label="Hide Pay Schedule Setup" title="Hide Pay Schedule Setup" class="h-6 px-1.5 rounded-lg inline-flex items-center gap-1 text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 transition"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg><span class="hidden sm:inline">Hide</span></button>
           </h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Choose Weekly, Biweekly (with a set payday date), or Fixed paydays per month.</p>
         </div>
@@ -831,7 +852,7 @@
       </div>
 
       <!-- Extra Income / Side Hustles Strip -->
-      <div class="full-only rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-500/20 p-3.5 space-y-2.5">
+      <div id="secExtraIncome" class="full-only rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-500/20 p-3.5 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Extra Income &amp; Side Hustles</span>
@@ -844,8 +865,16 @@
         <div id="extraIncomeList" class="flex flex-wrap gap-2"></div>
       </div>
 
+    </section>
+
+    <!-- MONTHLY SUMMARY & 50/30/20 STRIP -->
+    <section id="secSummary" aria-label="Monthly Summary" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Monthly Summary</span>
+        <button type="button" data-hide-section="summary" aria-label="Hide Monthly Summary" title="Hide Monthly Summary" class="h-6 px-1.5 rounded-lg inline-flex items-center gap-1 text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 transition"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg><span class="hidden sm:inline">Hide</span></button>
+      </div>
       <!-- Summary Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800/70 p-3.5">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Monthly Income</span>
           <div id="summaryIncome" class="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">$0.00</div>
@@ -873,7 +902,7 @@
       </div>
 
       <!-- 50/30/20 Visual Breakdown (On-Screen Only) -->
-      <div class="full-only pt-2 space-y-2">
+      <div id="secSplitBar" class="full-only pt-1 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span class="font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">50 / 30 / 20 Split</span>
           <div class="flex flex-wrap items-center gap-3 font-semibold">
@@ -895,7 +924,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 inline-flex items-center justify-center text-xs font-bold">2</span>
+            <span data-sec-num="checklists" class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 inline-flex items-center justify-center text-xs font-bold">2</span>
             Your Paycheck Checklists
             <button type="button" data-help-topic="checklists" aria-label="Help: Your Paycheck Checklists" title="How this section works" class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-400 transition">?</button>
           </h2>
@@ -933,13 +962,14 @@
     </section>
 
     <!-- 3. SAVINGS & SINKING FUND BUCKETS -->
-    <section aria-label="Savings and Sinking Funds" class="full-only bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+    <section id="secSavings" aria-label="Savings and Sinking Funds" class="full-only bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-400 inline-flex items-center justify-center text-xs font-bold">3</span>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+            <span data-sec-num="savings" class="w-6 h-6 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-400 inline-flex items-center justify-center text-xs font-bold">3</span>
             Savings &amp; Sinking Funds
             <button type="button" data-help-topic="savings" aria-label="Help: Savings & Sinking Funds" title="How this section works" class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-400 transition">?</button>
+            <button type="button" data-hide-section="savings" aria-label="Hide Savings & Sinking Funds" title="Hide Savings & Sinking Funds" class="h-6 px-1.5 rounded-lg inline-flex items-center gap-1 text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 transition"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg><span class="hidden sm:inline">Hide</span></button>
           </h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pay yourself first. Contributions checked in your paychecks automatically update your saved totals.</p>
         </div>
@@ -951,13 +981,14 @@
     </section>
 
     <!-- 4. DEBT PAYOFF TRACKER (SNOWBALL / AVALANCHE) -->
-    <section aria-label="Debt Payoff Tracker" class="full-only bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+    <section id="secDebt" aria-label="Debt Payoff Tracker" class="full-only bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 inline-flex items-center justify-center text-xs font-bold">4</span>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+            <span data-sec-num="debt" class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 inline-flex items-center justify-center text-xs font-bold">4</span>
             Debt Payoff Tracker
             <button type="button" data-help-topic="debt" aria-label="Help: Debt Payoff Tracker" title="How this section works" class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-400 transition">?</button>
+            <button type="button" data-hide-section="debt" aria-label="Hide Debt Payoff Tracker" title="Hide Debt Payoff Tracker" class="h-6 px-1.5 rounded-lg inline-flex items-center gap-1 text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 transition"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg><span class="hidden sm:inline">Hide</span></button>
           </h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Track credit cards &amp; loans, compare Snowball vs. Avalanche, and sync minimums to your paychecks.</p>
         </div>
@@ -1028,13 +1059,14 @@
     </section>
 
     <!-- 5. MASTER EXPENSES LIST -->
-    <section aria-label="Master Expenses List" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm">
+    <section id="secExpenses" aria-label="Master Expenses List" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span id="masterExpensesNumBadge" class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 inline-flex items-center justify-center text-xs font-bold">5</span>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+            <span id="masterExpensesNumBadge" data-sec-num="expenses" class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 inline-flex items-center justify-center text-xs font-bold">5</span>
             All Monthly Expenses
             <button type="button" data-help-topic="expenses" aria-label="Help: All Monthly Expenses" title="How this section works" class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-400 transition">?</button>
+            <button type="button" data-hide-section="expenses" aria-label="Hide All Monthly Expenses" title="Hide All Monthly Expenses" class="h-6 px-1.5 rounded-lg inline-flex items-center gap-1 text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 transition"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg><span class="hidden sm:inline">Hide</span></button>
           </h2>
           <p id="masterExpenseSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">0 expenses configured</p>
         </div>
@@ -1527,6 +1559,26 @@
     </div>
   </div>
 
+  <!-- MODAL 9: Customize Visible Sections -->
+  <div id="sectionsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Customize Sections</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hide sections you don't need. Your data is never deleted.</p>
+        </div>
+        <button id="closeSectionsModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="sectionsToggleList" class="p-5 space-y-2.5 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/40">
+        <button id="resetSectionsBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Show All</button>
+        <button id="doneSectionsModalBtn" type="button" class="px-4 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Fixed Bottom Navigation Bar -->
   <nav aria-label="Mobile navigation" class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800/90 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
     <div class="grid grid-cols-3 gap-1 h-16 max-w-lg mx-auto px-2 py-1.5">
@@ -1696,6 +1748,7 @@
         return {
           currency: 'USD',
           simpleMode: false,
+          hiddenSections: {},
           scheduleMode: 'biweekly',
           anchorPayday: getDefaultAnchorFriday(),
           fixedPaycheckCount: 2,
@@ -1947,15 +2000,132 @@
         }
       }
 
+      const SECTION_CONFIG = [
+        { key: 'schedule', elId: 'secSchedule', label: 'Pay Schedule Setup', shortLabel: 'Pay Schedule', desc: 'Paydays, biweekly/weekly mode & 2nd income', fullOnly: false },
+        { key: 'extraIncome', elId: 'secExtraIncome', label: 'Extra Income & Side Hustles', shortLabel: 'Extra Income', desc: 'Bonuses, gig work & one-off income', fullOnly: true },
+        { key: 'summary', elId: 'secSummary', label: 'Monthly Summary', shortLabel: 'Summary', desc: 'Income, expenses, leftover & paid progress', fullOnly: false },
+        { key: 'splitBar', elId: 'secSplitBar', label: '50 / 30 / 20 Split Bar', shortLabel: '50/30/20 Split', desc: 'Fixed vs. variable vs. savings ratio bar', fullOnly: true },
+        { key: 'savings', elId: 'secSavings', label: 'Savings & Sinking Funds', shortLabel: 'Savings', desc: 'Emergency funds & sinking fund buckets', fullOnly: true },
+        { key: 'debt', elId: 'secDebt', label: 'Debt Payoff Tracker', shortLabel: 'Debt Tracker', desc: 'Avalanche / Snowball payoff simulator', fullOnly: true },
+        { key: 'expenses', elId: 'secExpenses', label: 'All Monthly Expenses', shortLabel: 'All Expenses', desc: 'Master list of bills, filters & /yr view', fullOnly: false },
+      ];
+
+      function isSectionHidden(key) {
+        return Boolean(state.hiddenSections && state.hiddenSections[key]);
+      }
+
+      function setSectionHidden(key, hidden, notify = true) {
+        if (!state.hiddenSections || typeof state.hiddenSections !== 'object') state.hiddenSections = {};
+        state.hiddenSections[key] = Boolean(hidden);
+        saveState();
+        applyHiddenSectionsUI();
+        if (notify) {
+          const cfg = SECTION_CONFIG.find(s => s.key === key);
+          if (cfg) {
+            showToast(hidden ? `${cfg.label} hidden — restore anytime` : `${cfg.label} shown`, 'info');
+          }
+        }
+      }
+
+      function applyHiddenSectionsUI() {
+        const isSimple = Boolean(state.simpleMode);
+        const hiddenList = [];
+
+        SECTION_CONFIG.forEach(cfg => {
+          const el = document.getElementById(cfg.elId);
+          const hid = isSectionHidden(cfg.key);
+          if (el) el.classList.toggle('hidden', hid);
+          if (hid && !(isSimple && cfg.fullOnly)) {
+            hiddenList.push(cfg);
+          }
+        });
+
+        // Dynamically number visible main sections cleanly (1, 2, 3...)
+        const secOrder = [
+          { key: 'schedule', visible: !isSectionHidden('schedule') },
+          { key: 'checklists', visible: true },
+          { key: 'savings', visible: !isSimple && !isSectionHidden('savings') },
+          { key: 'debt', visible: !isSimple && !isSectionHidden('debt') },
+          { key: 'expenses', visible: !isSectionHidden('expenses') },
+        ];
+        let num = 1;
+        secOrder.forEach(item => {
+          const badge = document.querySelector(`[data-sec-num="${item.key}"]`);
+          if (badge && item.visible) {
+            badge.textContent = String(num++);
+          }
+        });
+
+        // Update overflow menu badge
+        const menuBadge = document.getElementById('menuHiddenCountBadge');
+        if (menuBadge) {
+          menuBadge.textContent = `${hiddenList.length} hidden`;
+          menuBadge.classList.toggle('hidden', hiddenList.length === 0);
+        }
+
+        // Update inline quick-restore bar
+        const bar = document.getElementById('hiddenSectionsBar');
+        const chipsHost = document.getElementById('hiddenSectionsChips');
+        if (bar && chipsHost) {
+          bar.classList.toggle('hidden', hiddenList.length === 0);
+          chipsHost.innerHTML = hiddenList.map(cfg => `
+            <button type="button" data-restore-section="${cfg.key}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20 transition">
+              <span>+</span><span>${escapeHtml(cfg.shortLabel)}</span>
+            </button>
+          `).join('');
+          chipsHost.querySelectorAll('[data-restore-section]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              setSectionHidden(btn.getAttribute('data-restore-section'), false, true);
+            });
+          });
+        }
+
+        // If Customize Sections modal is open, keep its switches in sync
+        const modal = document.getElementById('sectionsModal');
+        if (modal && !modal.classList.contains('hidden')) {
+          renderSectionsModal();
+        }
+      }
+
+      function renderSectionsModal() {
+        const host = document.getElementById('sectionsToggleList');
+        if (!host) return;
+        const isSimple = Boolean(state.simpleMode);
+
+        host.innerHTML = SECTION_CONFIG.map(cfg => {
+          const visible = !isSectionHidden(cfg.key);
+          const disabledInSimple = isSimple && cfg.fullOnly;
+          return `
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 ${disabledInSimple ? 'opacity-50' : 'cursor-pointer hover:border-indigo-400/50'} transition select-none">
+              <div class="min-w-0">
+                <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(cfg.label)}</span>
+                <span class="block text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${disabledInSimple ? 'Hidden in Simple Mode (switch to Full Mode)' : escapeHtml(cfg.desc)}</span>
+              </div>
+              <span class="relative inline-flex items-center flex-shrink-0">
+                <input type="checkbox" data-toggle-section="${cfg.key}" ${visible ? 'checked' : ''} ${disabledInSimple ? 'disabled' : ''} class="sr-only" />
+                <span class="w-9 h-5 rounded-full p-0.5 transition-colors inline-flex items-center ${visible && !disabledInSimple ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'}">
+                  <span class="w-4 h-4 rounded-full bg-white shadow transform transition-transform ${visible && !disabledInSimple ? 'translate-x-4' : 'translate-x-0'}"></span>
+                </span>
+              </span>
+            </label>
+          `;
+        }).join('');
+
+        host.querySelectorAll('[data-toggle-section]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const key = cb.getAttribute('data-toggle-section');
+            setSectionHidden(key, !cb.checked, false);
+            renderSectionsModal();
+          });
+        });
+      }
+
       function applyViewModeUI() {
         const isSimple = Boolean(state.simpleMode);
         document.documentElement.classList.toggle('simple-mode', isSimple);
 
         const pill = document.getElementById('simpleModePill');
         if (pill) pill.classList.toggle('hidden', !isSimple);
-
-        const numBadge = document.getElementById('masterExpensesNumBadge');
-        if (numBadge) numBadge.textContent = isSimple ? '3' : '5';
 
         document.querySelectorAll('#menuModeGroup button').forEach(btn => {
           const m = btn.getAttribute('data-viewmode');
@@ -2019,6 +2189,7 @@
                 debtSyncExtra: Boolean(parsed.debtSyncExtra),
                 currency: CURRENCIES[parsed.currency] ? parsed.currency : 'USD',
                 simpleMode: Boolean(parsed.simpleMode),
+                hiddenSections: (parsed.hiddenSections && typeof parsed.hiddenSections === 'object') ? parsed.hiddenSections : {},
                 variableLogsByMonth: parsed.variableLogsByMonth || {},
                 secondIncomeEnabled: Boolean(parsed.secondIncomeEnabled),
                 secondIncomeLabel: typeof parsed.secondIncomeLabel === 'string' ? parsed.secondIncomeLabel : 'Partner 2',
@@ -2542,6 +2713,7 @@
         const sym = getCurrencySymbol();
         document.querySelectorAll('[data-currency-symbol]').forEach(el => { el.textContent = sym; });
         applyViewModeUI();
+        applyHiddenSectionsUI();
         const { buckets, expenseAssignments, activeExpenses } = computeDistribution();
         renderPaycheckSetup(buckets);
         renderExtraIncome(buckets);
@@ -4429,6 +4601,7 @@
                 extraIncomeByMonth: parsed.extraIncomeByMonth || {},
                 savingsGoals: Array.isArray(parsed.savingsGoals) ? parsed.savingsGoals : [],
                 debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+                hiddenSections: (parsed.hiddenSections && typeof parsed.hiddenSections === 'object') ? parsed.hiddenSections : {},
                 variableLogsByMonth: parsed.variableLogsByMonth || {},
                 secondIncomeEnabled: Boolean(parsed.secondIncomeEnabled),
                 secondIncomeLabel: typeof parsed.secondIncomeLabel === 'string' ? parsed.secondIncomeLabel : 'Partner 2',
@@ -4599,6 +4772,44 @@
         window.addEventListener('online', () => updateOnlineStatus(true));
         window.addEventListener('offline', () => updateOnlineStatus(true));
 
+        // Customize Sections & 1-Tap Hide Controls
+        const openSectionsModal = () => {
+          renderSectionsModal();
+          document.getElementById('sectionsModal').classList.remove('hidden');
+        };
+        const closeSectionsModal = () => document.getElementById('sectionsModal').classList.add('hidden');
+        const openSecMenuBtn = document.getElementById('openSectionsModalBtn');
+        if (openSecMenuBtn) openSecMenuBtn.addEventListener('click', () => {
+          moreDrop.classList.add('hidden');
+          openSectionsModal();
+        });
+        const barCustBtn = document.getElementById('barCustomizeBtn');
+        if (barCustBtn) barCustBtn.addEventListener('click', openSectionsModal);
+        const barShowAllBtn = document.getElementById('barShowAllBtn');
+        if (barShowAllBtn) barShowAllBtn.addEventListener('click', () => {
+          state.hiddenSections = {};
+          saveState();
+          applyHiddenSectionsUI();
+          showToast('All sections restored');
+        });
+        document.getElementById('closeSectionsModalBtn').addEventListener('click', closeSectionsModal);
+        document.getElementById('doneSectionsModalBtn').addEventListener('click', closeSectionsModal);
+        document.getElementById('resetSectionsBtn').addEventListener('click', () => {
+          state.hiddenSections = {};
+          saveState();
+          applyHiddenSectionsUI();
+          renderSectionsModal();
+          showToast('All sections restored');
+        });
+        document.getElementById('sectionsModal').addEventListener('click', (e) => {
+          if (e.target.id === 'sectionsModal') closeSectionsModal();
+        });
+        document.querySelectorAll('[data-hide-section]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setSectionHidden(btn.getAttribute('data-hide-section'), true, true);
+          });
+        });
+
         // Section "?" Help Pop-Ups
         const openHelp = (topicKey) => {
           const info = HELP_TOPICS[topicKey];
@@ -4653,6 +4864,7 @@
             document.getElementById('printModal').classList.add('hidden');
             document.getElementById('welcomeModal').classList.add('hidden');
             document.getElementById('varLogModal').classList.add('hidden');
+            document.getElementById('sectionsModal').classList.add('hidden');
             moreDrop.classList.add('hidden');
           }
         });
